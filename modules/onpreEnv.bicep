@@ -6,7 +6,7 @@ param section
 
 // Common
 param location string
-param existingOnpreVNetName string 
+param existingOnpreVNetName string
 param existingOnpreVNetAddress string
 // for VPN Gateway
 param onpreVPNGWName string
@@ -34,7 +34,13 @@ resource onpreVPNGWpip 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   location: location
   sku: {
     name: 'Standard'
+    tier: 'Regional'
   }
+  zones: [
+    '1'
+    '2'
+    '3'
+  ]
   properties: {
     publicIPAllocationMethod: 'Static'
     publicIPAddressVersion: 'IPv4'
@@ -66,8 +72,8 @@ resource onpreVPNGW 'Microsoft.Network/virtualNetworkGateways@2023-06-01' = {
     enableBgpRouteTranslationForNat: false
     disableIPSecReplayProtection: false
     sku: {
-      name: 'vpngw1'
-      tier: 'vpngw1'
+      name: 'vpngw1AZ'
+      tier: 'vpngw1AZ'
     }
     gatewayType: 'Vpn'
     vpnType: 'RouteBased'
@@ -91,7 +97,6 @@ resource onpreLng 'Microsoft.Network/localNetworkGateways@2023-06-01' = {
     gatewayIpAddress: onpreVPNGWpip.properties.ipAddress
   }
 }
-
 
 /*
 ------------------

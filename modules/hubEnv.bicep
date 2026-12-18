@@ -6,7 +6,7 @@ param section
 
 // Common
 param location string
-param existingHubVNetName string 
+param existingHubVNetName string
 param existingHubVNetAddress string
 // for VPN Gateway
 param hubVPNGWName string
@@ -34,7 +34,13 @@ resource hubVPNGWpip 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   location: location
   sku: {
     name: 'Standard'
+    tier: 'Regional'
   }
+  zones: [
+    '1'
+    '2'
+    '3'
+  ]
   properties: {
     publicIPAllocationMethod: 'Static'
     publicIPAddressVersion: 'IPv4'
@@ -66,8 +72,8 @@ resource hubVPNGW 'Microsoft.Network/virtualNetworkGateways@2023-06-01' = {
     enableBgpRouteTranslationForNat: false
     disableIPSecReplayProtection: false
     sku: {
-      name: 'vpngw1'
-      tier: 'vpngw1'
+      name: 'vpngw1AZ'
+      tier: 'vpngw1AZ'
     }
     gatewayType: 'Vpn'
     vpnType: 'RouteBased'
